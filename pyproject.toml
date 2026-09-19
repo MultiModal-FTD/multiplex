@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prevdemals-multiplex"
+version = "0.1.0"
+description = "Cross-sectional normative biological multiplex pipeline for Schaefer100-17N + TianS1-16"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "statsmodels>=0.14",
+  "pyyaml>=6.0",
+  "nibabel>=5.1",
+  "nilearn>=0.10.3",
+  "networkx>=3.1",
+  "neuromaps>=0.0.5",
+  "netneurotools>=0.2.5",
+  "joblib>=1.3",
+  "matplotlib>=3.7",
+  "brainspace>=0.1.10"
+]
+
+[project.scripts]
+prevdemals-multiplex = "multiplex_pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,22 @@
+name: multiplex
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - statsmodels
+  - pyyaml
+  - nibabel
+  - nilearn
+  - networkx
+  - joblib
+  - matplotlib
+  - pip:
+      - neuromaps
+      - netneurotools
+      - brainspace
