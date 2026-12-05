@@ -1,3 +1,56 @@
+# Multimodal FTD multiplex analysis
+
+Multimodal network construction, random-walk-based
+multiplex modelling, regional embedding, graph analysis,
+clinical phenotype associations and normative biological
+interpretation.
+
+## Current pipeline (November 2026)
+
+| Directory | Analytical component |
+|---|---|
+| `1_monoplex_pipeline/` | Modality-specific network construction and harmonization |
+| `2_multiplex_pipeline/` | Primary RWR-M, embeddings, graph metrics and statistical analyses |
+| `3_sensitivity_pipeline/` | Atlas resolution, FDG acquisition and computational sensitivity analyses |
+| `4_final_science_pipeline/` | Clinical phenotype associations |
+| `4_final_science_pipeline/brainmaps/` | Multiplex-specific normative biological inference |
+
+### Primary methodological framework
+
+- Four imaging-derived network layers: sMRI, DWI, fMRI and FDG-PET.
+- Canonical 116-node atlas: Schaefer-100 and Tian S1.
+- Random walk with restart on multiplex networks (RWR-M).
+- VERSE-based regional embeddings.
+- Regional and global graph characterization.
+- Clinical phenotype associations.
+- Normative biological interpretation using 38 brain annotations.
+
+### Sensitivity analyses
+
+- Alternative 416-node atlas resolution.
+- FDG-PET acquisition timing.
+- Restart probability and interlayer transition parameters.
+- Cross-resolution and computational robustness.
+
+### Shared biological framework
+
+General brain annotation acquisition, parcellation
+and spatial statistics are maintained separately in
+the brainmaps repository.
+
+### Reproducibility status
+
+The scripts preserve the original HPC-oriented analytical
+implementation. Site-specific paths and dependencies
+require configuration for independent deployment.
+
+The extracted brainmap modules require end-to-end
+validation against the frozen original analyses.
+
+---
+
+## Original cross-sectional framework
+
 # PrevDemAls cross-sectional normative biological multiplex pipeline
 
 This package implements the **cross-sectional** study design discussed in the project planning: a common ROI scaffold is used to integrate patient-derived imaging with normative biological annotations and test regional vulnerability/resilience.
