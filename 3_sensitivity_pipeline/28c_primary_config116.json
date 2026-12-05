@@ -1,0 +1,96 @@
+{
+  "base_dir": "/network/iss/levy/migliaccio/multiscale/data/paris_01",
+  "code_dir": "/network/iss/levy/migliaccio/multiscale/data/paris_01/code/connectome",
+  "dwi_root": "/network/iss/levy/migliaccio/multiscale/data/paris_01/derivatives/preprocessed",
+  "fmri_root": "/network/iss/levy/migliaccio/multiscale/data/paris_01/derivatives/preprocessed",
+  "out_root": "/network/iss/levy/migliaccio/multiscale/data/paris_01/derivatives/connectomes",
+  "atlas_tsv": "/network/iss/levy/migliaccio/multiscale/data/paris_01/atlases/custom/atlas_schaefer100-17N_TianS1-16_merged/atlas_schaefer100-17N_TianS1-16_merged.tsv",
+  "atlas_nifti": "/network/iss/levy/migliaccio/multiscale/data/paris_01/atlases/custom/atlas_schaefer100-17N_TianS1-16_merged/atlas_schaefer100-17N_TianS1-16_merged.nii.gz",
+  "atlas_name": "Schaefer100-17N_TianS1-16",
+  "n_nodes": 116,
+  "visits": [
+    "M000",
+    "M016",
+    "M032"
+  ],
+  "visit_months": {
+    "M000": 0,
+    "M016": 16,
+    "M032": 32
+  },
+  "matrix_layers": {
+    "sift2": "sift2",
+    "streamline_count": "streamlineCount",
+    "mean_fa": "meanFA",
+    "mean_md": "meanMD",
+    "mean_length": "meanLength"
+  },
+  "required_structural_layers": [
+    "sift2"
+  ],
+  "primary_layer": "sift2",
+  "primary_structural_transform": "log1p",
+  "symmetry_tolerance": 1e-06,
+  "diagonal_tolerance": 1e-10,
+  "negative_tolerance": 1e-12,
+  "reliability": {
+    "reference_visit": "M000",
+    "presence_epsilon": 0.0,
+    "primary_prevalence_threshold": 0.5,
+    "sensitivity_thresholds": [
+      0.25,
+      0.5,
+      0.75,
+      0.9
+    ]
+  },
+  "functional": {
+    "source": "auto",
+    "require_functional": false,
+    "task": "rest",
+    "space_preference": [
+      "MNI152NLin2009cAsym",
+      "MNI152NLin6Asym"
+    ],
+    "precomputed_fc_patterns": [
+      "*atlas116*connectome*.csv",
+      "*atlas116*connectivity*.csv",
+      "*atlas116*correlation*.csv"
+    ],
+    "timeseries_patterns": [
+      "*atlas116*timeseries*.tsv",
+      "*atlas116*time_series*.tsv",
+      "*atlas116*timeseries*.csv",
+      "*atlas116*time_series*.csv"
+    ],
+    "bold_pattern": "*desc-preproc_bold.nii.gz",
+    "require_confounds": true,
+    "fd_threshold": 0.5,
+    "min_timepoints_after_scrub": 100,
+    "high_pass_hz": 0.008,
+    "low_pass_hz": 0.09,
+    "standardize": true,
+    "detrend": true,
+    "confound_strategy": "motion24_wm_csf_cosine",
+    "average_multiple_runs": "fisher_z_weighted"
+  },
+  "pls": {
+    "n_components": 5,
+    "n_permutations": 5000,
+    "n_bootstraps": 500,
+    "random_seed": 20260915,
+    "complete3_only": true,
+    "structural_mask": "primary_reliability",
+    "functional_mask": "all",
+    "analyses": [
+      "baseline",
+      "delta01",
+      "delta12",
+      "crosslag01_to_12"
+    ]
+  },
+  "metadata_csv": null,
+  "metadata_subject_column": "subject",
+  "metadata_visit_column": "visit",
+  "metadata_disease_time_column": "disease_time"
+}
