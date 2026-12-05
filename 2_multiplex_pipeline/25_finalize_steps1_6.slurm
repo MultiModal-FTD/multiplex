@@ -1,0 +1,18 @@
+#!/bin/bash
+#SBATCH --job-name=MV_FINAL6
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=12G
+#SBATCH --time=02:00:00
+
+set -euo pipefail
+
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+
+BASE=/network/iss/levy/migliaccio/multiscale/data/paris_01
+PY="$BASE/code/envs/prevdem/bin/python"
+CODE="$BASE/code/multiplex/2_multiplex_pipeline"
+
+exec "$PY" \
+  "$CODE/25_finalize_steps1_6.py"
