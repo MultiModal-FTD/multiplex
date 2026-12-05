@@ -25,4 +25,3 @@ echo "PY=$PY"
 echo "WB=$(command -v wb_command || true)"
 
 "$PY" "$CODE/41_44_final_brainmaps.py"
-

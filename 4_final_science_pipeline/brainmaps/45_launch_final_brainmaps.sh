@@ -79,4 +79,3 @@ echo "JOB=$JOB_ID"
 echo "SNAPSHOT=$PRESNAP"
 echo
 squeue -j "$JOB_ID" -o "%.20i %.24j %.10T %.12M %.40R"
-
